@@ -1,16 +1,11 @@
 use anchor_lang::prelude::*;
 
-/// Bán SOL lấy USDT trên devnet.
-///
-/// Lưu ý:
-/// - Hàm này hiện chỉ log thông tin (stub), không thực hiện swap on-chain.
-/// - Bạn sẽ tính toán tỷ giá SOL→USDT ở phía client rồi truyền `sol_amount`
-///   và thực hiện chuyển USDT/SOL qua các giao dịch riêng (hoặc mở rộng logic sau).
+
 #[derive(Accounts)]
 pub struct SellSol<'info> {
-    
     #[account(mut)]
     pub user: Signer<'info>,
+    /// CHECK: only used for logging, no additional checks
     pub usdt_mint: AccountInfo<'info>,
 }
 

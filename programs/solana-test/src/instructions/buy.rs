@@ -1,12 +1,10 @@
 use anchor_lang::prelude::*;
 
-.
 #[derive(Accounts)]
 pub struct BuySol<'info> {
-    
     #[account(mut)]
     pub user: Signer<'info>,
-
+    /// CHECK: only used for logging, no additional checks
     pub usdt_mint: AccountInfo<'info>,
 }
 
